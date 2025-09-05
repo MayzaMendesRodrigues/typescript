@@ -20,14 +20,26 @@ export abstract class DioAccount {
 
   deposit = (depositValue: number): void => {
     if (this.validateStatus()) {
-       this.balance += depositValue;
-      console.log("Voce depositou:", depositValue, "E o balance:", this.balance);
+      this.balance += depositValue;
+      console.log(
+        "Voce depositou:",
+        depositValue,
+        "E o saldo:",
+        this.balance
+      );
     }
   };
 
-  withdraw = (): void => {
-    console.log("Voce sacou");
-  };
+  withdraw = (withdrawValue: number): void => {
+    if (this.validateStatus()) {
+     if(this.balance >= withdrawValue) {
+      this.balance -= withdrawValue
+      console.log("Voce sacou", withdrawValue, "Seu novo saldo:" ,this.balance);
+     } else {
+      console.log("Saldo insuficiente")
+    }
+  }}
+  
 
   getBalance = (): void => {
     console.log(this.balance);
